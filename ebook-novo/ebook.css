@@ -1,0 +1,775 @@
+@font-face {
+  font-family: "Lora";
+  src: url("fonts/lora-regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("fonts/lora-semibold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans-regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans-medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans-semibold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans-bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --night: #14163a;
+  --blue: #3b3fd8;
+  --gold: #f5b93a;
+  --gold-light: #ffe9a8;
+  --lavender: #e9e8f6;
+  --paper: #fffefa;
+  --ink: #24253a;
+  --muted: #65677d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #10122f;
+  font: 16px/1.6 "Instrument Sans", sans-serif;
+}
+
+a {
+  color: var(--blue);
+}
+
+.barra {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px max(16px, calc((100vw - 940px) / 2));
+  border-bottom: 1px solid rgba(255, 233, 168, .18);
+  background: rgba(20, 22, 58, .96);
+  color: var(--lavender);
+  font: 600 .88rem/1.4 "Instrument Sans", sans-serif;
+}
+
+.barra a {
+  color: var(--gold-light);
+  text-decoration: none;
+}
+
+.barra button {
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--night);
+  font: inherit;
+  cursor: pointer;
+}
+
+.livro {
+  display: grid;
+  gap: 24px;
+  max-width: 900px;
+  margin: 28px auto;
+  padding: 0 20px;
+}
+
+.pagina {
+  position: relative;
+  display: flex;
+  min-height: 1100px;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 54px 64px 46px;
+  background: var(--paper);
+  box-shadow: 0 10px 38px rgba(0, 0, 0, .24);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.pagina::before {
+  position: absolute;
+  top: 0;
+  right: 64px;
+  left: 64px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), rgba(245, 185, 58, .18), transparent);
+  content: "";
+}
+
+.pagina-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: #80600e;
+  font: 700 .68rem/1.4 "Instrument Sans", sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.pagina-cab .marca-pagina {
+  color: var(--muted);
+  letter-spacing: .08em;
+}
+
+.pagina h1,
+.pagina h2 {
+  margin: 0 0 14px;
+  color: var(--night);
+  font: 600 clamp(1.9rem, 4vw, 2.55rem)/1.14 "Lora", Georgia, serif;
+  text-wrap: balance;
+}
+
+.pagina h3 {
+  margin: 17px 0 6px;
+  color: var(--night);
+  font: 600 1rem/1.35 "Instrument Sans", sans-serif;
+  break-after: avoid-page;
+  page-break-after: avoid;
+}
+
+.pagina p {
+  margin: 0 0 11px;
+  orphans: 3;
+  widows: 3;
+}
+
+.pagina ul,
+.pagina ol {
+  margin: 6px 0 14px;
+  padding-left: 22px;
+}
+
+.pagina li {
+  margin: 5px 0;
+  padding-left: 2px;
+}
+
+.pagina li::marker {
+  color: #9c720a;
+}
+
+.pagina strong {
+  color: var(--night);
+}
+
+.pagina .abertura {
+  max-width: 58ch;
+  color: var(--muted);
+  font-size: 1.04rem;
+}
+
+.arte {
+  display: block;
+  width: 100%;
+  height: 220px;
+  flex: none;
+  margin: 5px 0 18px;
+  border: 1px solid rgba(245, 185, 58, .35);
+  border-radius: 12px;
+  background: var(--night);
+  box-shadow: 0 12px 28px rgba(20, 22, 58, .16);
+}
+
+.arte .linha {
+  fill: none;
+  stroke: var(--gold-light);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arte .fina {
+  fill: none;
+  stroke: var(--lavender);
+  stroke-opacity: .8;
+  stroke-width: 1.5;
+}
+
+.arte .estrela {
+  fill: #fff6d6;
+  filter: drop-shadow(0 0 5px rgba(255, 233, 168, .75));
+}
+
+.arte .dourado {
+  fill: var(--gold);
+  filter: drop-shadow(0 0 5px rgba(245, 185, 58, .55));
+}
+
+.arte .texto-arte {
+  fill: #f5f0e7;
+  font: 12px "Instrument Sans", sans-serif;
+  letter-spacing: 2px;
+}
+
+.nota {
+  margin: 5px 0 0;
+  padding: 13px 16px;
+  border-left: 3px solid var(--gold);
+  background: var(--lavender);
+  color: #33344b;
+  break-inside: avoid-page;
+  page-break-inside: avoid;
+}
+
+.pagina-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #e1e1ec;
+  color: var(--muted);
+  font: 600 .68rem/1.4 "Instrument Sans", sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.pagina-rodape::before {
+  order: 0;
+  color: #80600e;
+  content: "ASTROS E VOCÊ";
+}
+
+.pagina-rodape span:first-child {
+  order: 1;
+}
+
+.pagina-rodape span:last-child {
+  order: 2;
+}
+
+.capa {
+  padding: 0;
+  background: var(--night);
+}
+
+.capa::before,
+.capa::after {
+  display: none;
+}
+
+.capa-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 8;
+}
+
+.indice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 20px;
+  margin: 12px 0;
+}
+
+.indice a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #dedeea;
+  color: var(--ink);
+  font-size: .92rem;
+  text-decoration: none;
+}
+
+.indice a:hover,
+.indice a:focus-visible {
+  color: var(--blue);
+}
+
+.indice b {
+  color: #80600e;
+  font: 700 .72rem/1.5 "Instrument Sans", sans-serif;
+}
+
+.grade,
+.ciclo,
+.sinais {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.grade {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grade div,
+.ciclo div {
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--lavender);
+}
+
+.grade b {
+  display: block;
+  color: var(--night);
+  font: 600 .85rem "Instrument Sans", sans-serif;
+}
+
+.grade span,
+.sinais span {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.ciclo {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.ciclo div {
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.ciclo b {
+  display: block;
+  color: var(--night);
+}
+
+.sinais {
+  grid-template-columns: 1fr 1fr;
+}
+
+.sinais div {
+  padding: 10px 12px;
+  border: 1px solid #dedeea;
+  border-radius: 8px;
+}
+
+.sinais b {
+  display: block;
+  color: var(--night);
+  font: 600 .85rem "Instrument Sans", sans-serif;
+}
+
+.reflexao {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.reflexao div {
+  min-height: 54px;
+  padding: 9px 12px;
+  border: 1px solid #d9dbea;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .7);
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.glossario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+}
+
+.glossario div {
+  padding: 9px 11px;
+  border-radius: 6px;
+  background: var(--lavender);
+}
+
+.glossario dt {
+  color: var(--night);
+  font-weight: 600;
+}
+
+.glossario dd {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.capitulo {
+  background-color: var(--night);
+  background-image:
+    radial-gradient(ellipse at 86% 13%, rgba(59, 63, 216, .28), transparent 38%),
+    radial-gradient(ellipse at 12% 84%, rgba(245, 185, 58, .1), transparent 42%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23FFE9A8' stroke-opacity='.2' stroke-width='1'%3E%3Cpath d='M25 92 70 40 112 83 170 29 221 82 286 50M18 238 76 189 121 223 171 165 235 202 292 157'/%3E%3C/g%3E%3Cg fill='%23FFE9A8' fill-opacity='.48'%3E%3Ccircle cx='25' cy='92' r='2'/%3E%3Ccircle cx='70' cy='40' r='2'/%3E%3Ccircle cx='112' cy='83' r='2'/%3E%3Ccircle cx='170' cy='29' r='2'/%3E%3Ccircle cx='221' cy='82' r='2'/%3E%3Ccircle cx='286' cy='50' r='2'/%3E%3Ccircle cx='18' cy='238' r='2'/%3E%3Ccircle cx='76' cy='189' r='2'/%3E%3Ccircle cx='121' cy='223' r='2'/%3E%3Ccircle cx='171' cy='165' r='2'/%3E%3Ccircle cx='235' cy='202' r='2'/%3E%3Ccircle cx='292' cy='157' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-position: center, center, top right;
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: cover, cover, 74mm 74mm;
+  color: var(--lavender);
+}
+
+.capitulo::before {
+  right: 12mm;
+  left: 12mm;
+  background: linear-gradient(90deg, var(--gold), rgba(245, 185, 58, .35), transparent);
+}
+
+.capitulo .pagina-cab {
+  color: var(--gold-light);
+}
+
+.capitulo .pagina-cab .marca-pagina {
+  color: #c9c8e3;
+}
+
+.capitulo h2 {
+  color: var(--gold-light);
+}
+
+.capitulo h3,
+.capitulo strong {
+  color: var(--gold-light);
+}
+
+.capitulo p,
+.capitulo .abertura {
+  color: #f1f0fa;
+}
+
+.capitulo .arte {
+  border-color: rgba(255, 233, 168, .35);
+  background:
+    radial-gradient(ellipse at 18% 24%, rgba(59, 63, 216, .4), transparent 42%),
+    radial-gradient(ellipse at 82% 78%, rgba(245, 185, 58, .18), transparent 42%),
+    #1d2051;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .22);
+}
+
+.capitulo .nota {
+  border-color: var(--gold);
+  background: rgba(245, 185, 58, .12);
+  color: #fff3d4;
+}
+
+.capitulo .grade div,
+.capitulo .ciclo div,
+.capitulo .sinais div,
+.capitulo .glossario div {
+  background: rgba(233, 232, 246, .96);
+}
+
+.capitulo .pagina-rodape {
+  border-color: rgba(233, 232, 246, .26);
+  color: #d3d2e8;
+}
+
+.capitulo .pagina-rodape::before {
+  color: var(--gold-light);
+}
+
+.contracapa {
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(59, 63, 216, .32), transparent 42%),
+    linear-gradient(150deg, #0d0f2c, #14163a 65%, #282153);
+}
+
+.contracapa .arte {
+  height: 310px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.contracapa h2 {
+  color: var(--gold-light);
+}
+
+.contracapa .abertura {
+  max-width: 42ch;
+  margin: 0 auto 15px;
+  color: var(--lavender);
+}
+
+.chamada-final {
+  margin: 8px auto 4px !important;
+  color: var(--gold-light);
+  font: 600 1.1rem/1.4 "Lora", Georgia, serif;
+}
+
+.cta-final {
+  display: inline-block;
+  align-self: center;
+  margin: 10px 0 16px;
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 233, 168, .8);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe9a8, #f5b93a);
+  box-shadow: 0 0 24px rgba(245, 185, 58, .22);
+  color: var(--night);
+  font: 700 .9rem/1.35 "Instrument Sans", sans-serif;
+  text-decoration: none;
+}
+
+.contracapa .pagina-rodape {
+  border-color: rgba(233, 232, 246, .28);
+  color: #d3d2e8;
+}
+
+.contracapa .pagina-rodape::before {
+  color: var(--gold-light);
+}
+
+@media (max-width: 700px) {
+  body {
+    font-size: 15px;
+  }
+
+  .barra {
+    padding: 10px 14px;
+  }
+
+  .livro {
+    gap: 14px;
+    margin: 14px auto;
+    padding: 0 10px;
+  }
+
+  .pagina {
+    min-height: 920px;
+    padding: 36px 25px 28px;
+  }
+
+  .pagina::before {
+    right: 25px;
+    left: 25px;
+  }
+
+  .arte {
+    height: 180px;
+  }
+
+  .indice,
+  .sinais,
+  .glossario {
+    grid-template-columns: 1fr;
+  }
+
+  .grade {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ciclo {
+    gap: 5px;
+  }
+
+  .ciclo div {
+    padding: 9px 4px;
+    font-size: .82rem;
+  }
+
+  .contracapa .arte {
+    height: 240px;
+  }
+}
+
+@page {
+  size: A5 portrait;
+  margin: 0;
+}
+
+@page cover {
+  size: 160mm 256mm;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: auto;
+    margin: 0;
+    background: #fff;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .barra {
+    display: none;
+  }
+
+  .livro {
+    display: block;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pagina {
+    width: 148mm;
+    height: 210mm;
+    min-height: 210mm;
+    max-height: 210mm;
+    margin: 0;
+    padding: 13mm 12mm 11mm;
+    overflow: hidden;
+    box-shadow: none;
+    break-after: page;
+    break-inside: avoid-page;
+    page-break-after: always;
+    page-break-inside: avoid;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .pagina::before {
+    right: 12mm;
+    left: 12mm;
+  }
+
+  .pagina-cab {
+    margin-bottom: 3mm;
+    font-size: 7pt;
+  }
+
+  .pagina h1,
+  .pagina h2 {
+    margin-bottom: 3mm;
+    font-size: 23pt;
+    line-height: 1.16;
+  }
+
+  .pagina h3 {
+    margin: 3mm 0 1.2mm;
+    font-size: 11pt;
+  }
+
+  .pagina p {
+    margin-bottom: 2.2mm;
+  }
+
+  .pagina ul,
+  .pagina ol {
+    margin: 1.2mm 0 2.8mm;
+  }
+
+  .pagina li {
+    margin: 1.1mm 0;
+  }
+
+  .arte {
+    height: 36mm;
+    margin: 1mm 0 3mm;
+  }
+
+  .nota {
+    margin-top: 1mm;
+    padding: 3mm 3.5mm;
+  }
+
+  .pagina-rodape {
+    padding-top: 3mm;
+    font-size: 6.5pt;
+  }
+
+  .capa {
+    page: cover;
+    width: 160mm;
+    height: 256mm;
+    min-height: 256mm;
+    max-height: 256mm;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .capa-svg {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .indice {
+    gap: 2mm 5mm;
+    margin: 2mm 0 3mm;
+  }
+
+  .indice a {
+    padding: 1.7mm 0;
+    font-size: 8.5pt;
+  }
+
+  .grade,
+  .ciclo,
+  .sinais {
+    gap: 2mm;
+    margin: 2mm 0;
+  }
+
+  .grade div,
+  .ciclo div,
+  .sinais div,
+  .glossario div {
+    padding: 2mm;
+  }
+
+  .contracapa .arte {
+    height: 48mm;
+    margin: 1mm 0 4mm;
+  }
+
+  .contracapa .pagina-rodape {
+    position: absolute;
+    right: 12mm;
+    bottom: 11mm;
+    left: 12mm;
+  }
+
+  .chamada-final {
+    font-size: 13pt;
+  }
+
+  .cta-final {
+    margin: 2mm 0 3mm;
+    padding: 3mm 5mm;
+    font-size: 9pt;
+  }
+}

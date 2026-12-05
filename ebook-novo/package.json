@@ -1,0 +1,12 @@
+{
+  "name": "astros-e-voce-ebook",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}
