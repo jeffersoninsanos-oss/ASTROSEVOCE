@@ -183,9 +183,8 @@ main{max-width:1160px;gap:40px;padding-top:44px}
 
 body{background:var(--paper)}
 .hero{background:radial-gradient(ellipse at 75% 45%,#29266D 0,#11143D 50%,#07091F 100%)}
-.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.58fr);align-items:center;gap:clamp(24px,6vw,72px);max-width:1180px;margin:0 auto;padding:52px clamp(20px,6vw,88px)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(24px,6vw,72px);max-width:860px;margin:0 auto;padding:52px clamp(20px,6vw,88px)}
 .hero-copy{min-width:0}
-.hero-capa{display:block;width:min(100%,330px);aspect-ratio:848/1264;justify-self:center;object-fit:cover;border:1px solid rgba(255,233,168,.8);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.42),0 0 34px rgba(245,185,58,.2)}
 .bonus-chamada{display:grid;gap:4px;max-width:34ch;margin:4px 0;padding:13px 16px;border:1px solid rgba(255,233,168,.42);border-left:3px solid var(--gold);border-radius:10px;background:rgba(255,255,255,.07);color:#fff}
 .bonus-chamada span{color:#FFE9A8;font-size:.7rem;font-weight:700;letter-spacing:.18em}
 .bonus-chamada strong{font:600 1rem/1.35 Lora,Georgia,serif}
@@ -216,11 +215,10 @@ body{background:var(--paper)}
 .rodape{background:radial-gradient(ellipse at 82% 0%,#28215E,#0A0C2A 64%,#060719)}
 @media(max-width:760px){
   .hero{min-height:0}
-  .hero-in{grid-template-columns:1fr;gap:22px;padding:34px 18px 38px}
+  .hero-in{gap:22px;padding:34px 18px 38px}
   .hero-copy{text-align:center}
   .hero-copy .bonus-chamada{margin:8px auto}
   .hero .sub{margin-inline:auto}
-  .hero-capa{width:min(68vw,230px)}
   .hero .hoje{justify-content:center}
 }
 </style>
@@ -262,7 +260,6 @@ body{background:var(--paper)}
       <a class="cta" href="#form">Quero o e-book + consulta — R$ 19,90</a>
       <div class="hoje" id="hoje" hidden></div>
     </div>
-    <img class="hero-capa" src="ebook-novo/capa-miniatura.jpg" alt="Capa do e-book Astros e Você, com uma leitora consultando o celular sob um céu estrelado.">
   </div>
   <div class="rel" id="rel" aria-hidden="true"></div>
 </header>
@@ -271,7 +268,6 @@ body{background:var(--paper)}
 <section class="formulario">
   <h1>Compre o e-book e ganhe sua consulta astral</h1>
   <p class="lead">Por R$ 19,90 no Pix, receba o guia ilustrado em PDF e o cálculo digital do seu mapa astral. Informe seus dados de nascimento para personalizar o bônus.</p>
-  <p class="nota">A consulta bônus é uma leitura digital automatizada para autoconhecimento, não um atendimento individual com astrólogo.</p>
   <form id="form">
     <label>Nome <small>(opcional)</small><input id="nome" autocomplete="given-name"></label>
     <div class="row">
