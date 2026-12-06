@@ -32,6 +32,7 @@ try {
       articles: articles.length,
       brokenLinks: brokenLinks.map((link) => link.getAttribute("href")),
       fontStatus: document.fonts.status,
+      coverImageLoaded: document.querySelector(".capa-imagem")?.naturalWidth > 0,
     };
   });
 
@@ -46,6 +47,9 @@ try {
   if (sourceChecks.fontStatus !== "loaded") {
     throw new Error(`Local fonts did not finish loading: ${sourceChecks.fontStatus}.`);
   }
+  if (!sourceChecks.coverImageLoaded) {
+    throw new Error("The cover image could not be loaded.");
+  }
 
   const setCoverSize = async (width, height) => {
     await page.locator(".capa").evaluate(
@@ -53,9 +57,9 @@ try {
         cover.style.cssText +=
           `;width:${size.width}px;height:${size.height}px;min-height:${size.height}px;` +
           `max-height:${size.height}px;padding:0;overflow:hidden`;
-        const svg = cover.querySelector(".capa-svg");
-        svg.style.cssText +=
-          `;display:block;width:${size.width}px;height:${size.height}px;aspect-ratio:auto`;
+        const image = cover.querySelector(".capa-imagem");
+        image.style.cssText +=
+          `;display:block;width:${size.width}px;height:${size.height}px;object-fit:cover`;
       },
       { width, height },
     );
@@ -71,20 +75,20 @@ try {
     cover.style.position = "relative";
   });
   await setCoverSize(1600, 2560);
-  const coverSvg = page.locator(".capa-svg");
-  await coverSvg.screenshot({
+  const coverImage = page.locator(".capa-imagem");
+  await coverImage.screenshot({
     path: path.join(outputDirectory, "capa-1600x2560.png"),
     animations: "disabled",
     scale: "css",
   });
-  await coverSvg.screenshot({
+  await coverImage.screenshot({
     path: path.join(outputDirectory, "capa-3200x5120.png"),
     animations: "disabled",
     scale: "device",
   });
 
   await setCoverSize(400, 640);
-  await coverSvg.screenshot({
+  await coverImage.screenshot({
     path: path.join(outputDirectory, "capa-miniatura.jpg"),
     animations: "disabled",
     quality: 92,
